@@ -68,7 +68,9 @@ module RocketPants
     end
 
     # Bug fix for rails - include compatibility.
-    config_accessor :protected_instance_variables
+    # Rails 8.1 dropped ActiveSupport::Configurable from controllers, so use a
+    # class_attribute instead of config_accessor.
+    class_attribute :protected_instance_variables
     self.protected_instance_variables = %w(@assigns @performed_redirect @performed_render
       @variables_added @request_origin @url @parent_controller @action_name
       @before_filter_chain_aborted @_headers @_params @_response)
