@@ -25,7 +25,7 @@ module RocketPants
         :path        => ':version',
         :defaults    => defaults
       })
-      scope options, &blk
+      scope(**options, &blk)
     end
     alias api rocket_pants
 
